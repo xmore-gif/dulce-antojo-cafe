@@ -29,3 +29,60 @@
 - `npm run build`: correcto; Next.js compiló, completó TypeScript y generó `/api/products`.
 - Prueba HTTP contra el servidor de producción: catálogo de seis productos y precios pendientes, filtro por categoría, búsqueda sin sensibilidad a acentos y error `400` ante categoría inválida; todo correcto.
 - `git diff --check`: correcto.
+
+## Iteración 2: dirección visual editorial
+
+### Prompts y requisitos
+
+- Solicitud: conservar una estética minimalista, gourmet, editorial y elegante; definir una propuesta de portada y tarjetas antes de implementar.
+- Aprobación de la propietaria: aprobar la composición asimétrica de portada, navegación discreta, tarjetas sin sombras pesadas, paleta marfil/beige/café/chocolate, serif para titulares, sans-serif para textos y experiencia responsive.
+- Requisito de activos: no había fotografías propias en el proyecto; se mantienen espacios reservados en lugar de introducir imágenes genéricas no aprobadas.
+
+### Decisiones técnicas
+
+- Mantener páginas y componentes de presentación como Server Components; no introducir estado cliente para este alcance visual.
+- Usar Cormorant Garamond y DM Sans con `next/font/google`, que Next.js autoalberga para evitar solicitudes de fuentes desde el navegador.
+- Centralizar enlaces de WhatsApp en `src/lib/business.ts`; las consultas de producto incluyen el nombre solicitado, sin precios ni totales.
+- Crear tarjetas reutilizables para portada y catálogo, mostrando explícitamente los precios pendientes y los espacios de fotografía pendientes.
+- No crear todavía el carrito ni un flujo que confirme pedidos en el servidor.
+
+### Errores encontrados y soluciones
+
+- La primera compilación detectó que `new Date()` en el pie de página es un valor inestable durante el prerenderizado con Cache Components. Se quitó el año dinámico porque no es necesario para la identidad del pie de página.
+
+### Validaciones realizadas
+
+- `npm run lint`: correcto.
+- `npm run build`: correcto; Next.js compiló, completó TypeScript y prerenderizó `/` y `/menu`.
+- Revisión en navegador de portada y menú: navegación, jerarquía, tarjetas, etiquetas de precio pendiente y enlaces a WhatsApp visibles; sin desbordamiento horizontal en viewport de 390 px.
+- Endpoint de producción: los seis productos siguen con precios pendientes y sin importes definitivos.
+- `git diff --check`: correcto.
+
+## Iteración 3: páginas Nosotros y Pedido
+
+### Prompts y requisitos
+
+- Solicitud: crear `/nosotros` y `/pedido` con la identidad visual vigente, reutilizar la estructura compartida y mantener los precios pendientes.
+- Historia de marca: presentar a Dulce Antojo como marca salvadoreña de postres artesanales y café, sin añadir fechas, fundadores, anécdotas ni otros datos históricos no proporcionados.
+- Pedido: explicar el proceso, entrega a domicilio o retiro, efectivo y transferencia; dejar indicado el espacio futuro de carrito y enlazar WhatsApp +503 7528-1903.
+- Límite de alcance: no implementar todavía estado, persistencia o lógica de carrito, ni afirmar que el pedido se guarda o confirma en servidor.
+
+### Decisiones técnicas
+
+- Implementar ambas rutas como Server Components, reutilizando el layout, header, footer, tokens de diseño y helper de WhatsApp existentes.
+- En `/nosotros`, usar copy de esencia/filosofía en lugar de una cronología inventada y conservar espacios accesibles para fotografías propias.
+- En `/pedido`, no duplicar el catálogo: guiar a `/menu`; comunicar que disponibilidad, costo de entrega y datos de transferencia se coordinan por WhatsApp.
+- Mostrar el número de negocio desde la configuración compartida y mantener el enlace a WhatsApp sin totales.
+
+### Errores encontrados y soluciones
+
+- Una primera apertura automatizada de `/nosotros` falló transitoriamente; al reintentar, la ruta respondió correctamente y el contenido se verificó en el navegador.
+
+### Validaciones realizadas
+
+- `npm run lint`: correcto.
+- `npm run build`: correcto; Next.js compiló, completó TypeScript y prerenderizó `/nosotros` y `/pedido`.
+- Prueba HTTP de producción: ambas rutas responden `200`.
+- Revisión móvil en viewport de 390 px: ambas páginas se muestran sin desbordamiento horizontal; se verificaron los dos espacios de fotografía propia de `/nosotros` y el enlace con el número correcto en `/pedido`.
+- Endpoint de productos: seis productos y todos los precios siguen pendientes.
+- `git diff --check`: correcto.

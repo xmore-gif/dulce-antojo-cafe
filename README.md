@@ -30,6 +30,17 @@ El catálogo inicial se define en `src/data/products.ts`. Los precios están pen
 
 El catálogo se expone mediante `GET /api/products`. Acepta los parámetros opcionales `category` y `search`.
 
+## Rutas
+
+- `/`: portada y productos destacados.
+- `/menu`: catálogo.
+- `/nosotros`: esencia, filosofía y presentación de la marca.
+- `/pedido`: guía para coordinar entrega o retiro y métodos de pago; el carrito aún no está habilitado.
+
+## Identidad visual
+
+La interfaz usa marfil (`#F8F5F0`), beige (`#E9DED1`), café (`#76513D`) y chocolate (`#382E28`), con Cormorant Garamond para títulos y DM Sans para textos. Las imágenes de producto y la fotografía de portada están reservadas para fotografías propias aprobadas; no se usan imágenes genéricas como sustituto.
+
 ## Pedidos y WhatsApp
 
 Los pedidos se prepararán para que la persona compradora los envíe al WhatsApp del negocio: **+503 7528-1903**. La aplicación no confirmará que un pedido haya sido almacenado o aceptado por un servidor.
@@ -38,6 +49,6 @@ El número se documenta como `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.example`; la
 
 ## Estado del desarrollo
 
-La implementación se está realizando por fases. La primera fase establece los tipos, el catálogo inicial, el endpoint de productos y la documentación; carrito, formulario y flujo de WhatsApp vendrán después de validar esta base.
+La implementación se realiza por fases. Ya están disponibles el catálogo y su API, el diseño de portada/menú, y las páginas informativas de nosotros y pedido. La lógica del carrito y su persistencia quedan para una fase posterior.
 
 El registro de prompts, iteraciones, decisiones y validaciones está en `VIBE_CODING.md`.
