@@ -2,42 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useCart } from "@/components/cart/cart-provider";
-import { getWhatsAppUrl } from "@/lib/business";
+import OrderForm from "@/components/cart/order-form";
 import type { Product } from "@/types/product";
-
-type FulfillmentMethod = "delivery" | "pickup" | "";
-type PaymentMethod = "cash" | "transfer" | "";
-
-function getOrderMessage(
-  items: { product: Product; quantity: number }[],
-  fulfillment: Exclude<FulfillmentMethod, "">,
-  payment: Exclude<PaymentMethod, "">,
-  location: string,
-): string {
-  const fulfillmentLabel =
-    fulfillment === "delivery" ? "A domicilio" : "Retiro";
-  const paymentLabel = payment === "cash" ? "Efectivo" : "Transferencia bancaria";
-  const locationLabel =
-    fulfillment === "delivery" ? "Dirección de entrega" : "Punto de retiro";
-  const productLines = items.map(
-    ({ product, quantity }) => `- ${product.name} x${quantity}`,
-  );
-
-  return [
-    "Hola, quisiera consultar disponibilidad y realizar un pedido.",
-    "",
-    "Productos:",
-    ...productLines,
-    "",
-    `Modalidad: ${fulfillmentLabel}`,
-    `Método de pago: ${paymentLabel}`,
-    `${locationLabel}: ${location.trim()}`,
-    "",
-    "Por favor, confirmen disponibilidad y precio.",
-  ].join("\n");
-}
 
 export default function CartView({ products }: { products: Product[] }) {
   const {
@@ -48,9 +16,6 @@ export default function CartView({ products }: { products: Product[] }) {
     removeItem,
     clearCart,
   } = useCart();
-  const [fulfillment, setFulfillment] = useState<FulfillmentMethod>("");
-  const [payment, setPayment] = useState<PaymentMethod>("");
-  const [location, setLocation] = useState("");
 
   const productsById = useMemo(
     () => new Map(products.map((product) => [product.id, product])),
@@ -60,27 +25,6 @@ export default function CartView({ products }: { products: Product[] }) {
     ...item,
     product: productsById.get(item.productId),
   }));
-  const orderableItems = cartLines.flatMap((item) =>
-    item.product ? [{ product: item.product, quantity: item.quantity }] : [],
-  );
-  const hasUnavailableProducts = orderableItems.length !== cartLines.length;
-  const canPrepareOrder =
-    storageStatus !== "loading" &&
-    orderableItems.length > 0 &&
-    !hasUnavailableProducts &&
-    fulfillment !== "" &&
-    payment !== "" &&
-    location.trim().length > 0;
-  const whatsappUrl = canPrepareOrder
-    ? getWhatsAppUrl(
-        getOrderMessage(
-          orderableItems,
-          fulfillment,
-          payment,
-          location,
-        ),
-      )
-    : undefined;
 
   return (
     <section
@@ -219,120 +163,7 @@ export default function CartView({ products }: { products: Product[] }) {
               ))}
             </ul>
 
-            {hasUnavailableProducts && (
-              <p className="mt-4 text-sm text-chocolate" role="alert">
-                Hay productos que ya no están en el catálogo. Elimínalos para
-                preparar tu consulta.
-              </p>
-            )}
-
-            <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
-              <div className="space-y-8">
-                <fieldset className="space-y-3">
-                  <legend className="mb-3 text-sm font-medium text-chocolate">
-                    Modalidad de entrega
-                  </legend>
-                  <label className="flex items-center gap-3 text-sm text-coffee">
-                    <input
-                      checked={fulfillment === "delivery"}
-                      className="accent-coffee"
-                      name="fulfillment"
-                      onChange={() => setFulfillment("delivery")}
-                      required
-                      type="radio"
-                      value="delivery"
-                    />
-                    A domicilio
-                  </label>
-                  <label className="flex items-center gap-3 text-sm text-coffee">
-                    <input
-                      checked={fulfillment === "pickup"}
-                      className="accent-coffee"
-                      name="fulfillment"
-                      onChange={() => setFulfillment("pickup")}
-                      required
-                      type="radio"
-                      value="pickup"
-                    />
-                    Para recoger
-                  </label>
-                </fieldset>
-
-                <fieldset className="space-y-3">
-                  <legend className="mb-3 text-sm font-medium text-chocolate">
-                    Método de pago
-                  </legend>
-                  <label className="flex items-center gap-3 text-sm text-coffee">
-                    <input
-                      checked={payment === "cash"}
-                      className="accent-coffee"
-                      name="payment"
-                      onChange={() => setPayment("cash")}
-                      required
-                      type="radio"
-                      value="cash"
-                    />
-                    Efectivo
-                  </label>
-                  <label className="flex items-center gap-3 text-sm text-coffee">
-                    <input
-                      checked={payment === "transfer"}
-                      className="accent-coffee"
-                      name="payment"
-                      onChange={() => setPayment("transfer")}
-                      required
-                      type="radio"
-                      value="transfer"
-                    />
-                    Transferencia bancaria
-                  </label>
-                </fieldset>
-              </div>
-
-              <div>
-                <label
-                  className="text-sm font-medium text-chocolate"
-                  htmlFor="order-location"
-                >
-                  {fulfillment === "pickup"
-                    ? "Punto de retiro"
-                    : "Dirección o punto de referencia"}
-                </label>
-                <textarea
-                  className="mt-3 min-h-28 w-full resize-y border border-coffee/30 bg-ivory p-3 text-sm text-chocolate outline-none transition-colors placeholder:text-coffee/60 focus:border-coffee"
-                  id="order-location"
-                  onChange={(event) => setLocation(event.target.value)}
-                  placeholder={
-                    fulfillment === "pickup"
-                      ? "Indica el punto que deseas coordinar"
-                      : "Indica dónde deseas recibir tu pedido"
-                  }
-                  value={location}
-                />
-                <p className="mt-2 text-xs leading-5 text-coffee">
-                  Este texto se incluirá en el mensaje que abrirá WhatsApp.
-                </p>
-                <a
-                  aria-disabled={!whatsappUrl}
-                  className={`mt-6 inline-flex min-h-12 items-center justify-center px-6 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coffee ${
-                    whatsappUrl
-                      ? "bg-chocolate text-ivory hover:bg-coffee"
-                      : "cursor-not-allowed bg-coffee/30 text-chocolate/60"
-                  }`}
-                  href={whatsappUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Continuar por WhatsApp
-                </a>
-                {!whatsappUrl && (
-                  <p className="mt-3 text-xs text-coffee" role="status">
-                    Selecciona entrega o retiro, un método de pago y completa
-                    la dirección o punto de retiro.
-                  </p>
-                )}
-              </div>
-            </div>
+            <OrderForm items={cartLines} />
           </>
         )}
       </div>

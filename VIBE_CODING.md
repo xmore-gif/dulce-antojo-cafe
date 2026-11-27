@@ -119,3 +119,39 @@
 - WhatsApp: el enlace usa el número `50375281903` y su mensaje contiene productos/cantidades, entrega a domicilio, transferencia, dirección y solicitud de confirmar precio/disponibilidad; no incluye importes.
 - Precios: los productos mantienen `pending_confirmation`; la interfaz muestra “Precio por confirmar” y no presenta totales monetarios.
 - Revisión móvil con viewport efectivo de 375 px en menú y pedido: sin desbordamiento horizontal y con la acción para agregar visible.
+
+## Iteración 5: formulario y preparación detallada del pedido
+
+### Prompts y requisitos
+
+- Solicitud: completar `/pedido` con nombre, teléfono, modalidad, dirección condicional, referencia opcional, método de pago y observaciones opcionales.
+- Validar los campos obligatorios y el formato telefónico; presentar errores junto a los controles y conservar los valores al cambiar la modalidad.
+- Mostrar un resumen con productos/cantidades y datos ingresados antes de abrir WhatsApp.
+- Preparar el mensaje con los datos del cliente, detalle, entrega, pago, observaciones y nota de precios pendientes.
+- No borrar el carrito ni afirmar que el pedido se envió, guardó o confirmó automáticamente. Mantener el alcance sin pagos en línea, base de datos ni inventario.
+
+### Decisiones técnicas
+
+- Añadir `OrderForm` como Client Component dentro de la vista del carrito existente; `/pedido` y su catálogo continúan como Server Components, sin duplicar productos.
+- Usar estado React para los datos personales del formulario y no persistirlos en `localStorage`; el carrito mantiene su persistencia independiente.
+- Exigir entre 7 y 15 dígitos en el teléfono, admitiendo prefijo `+`, espacios, paréntesis, puntos y guiones. Esto admite números locales salvadoreños de ocho dígitos y formatos internacionales comunes.
+- Mostrar dirección y referencia solo para entrega a domicilio. Cambiar a retiro oculta esos campos sin borrar sus valores; el resumen y el mensaje indican que no aplican al retiro.
+- Validar de forma explícita antes de llamar a `window.open`. Si la pestaña es bloqueada, el formulario muestra un enlace de respaldo; el mensaje queda editable y el carrito no se vacía.
+- El mensaje codifica los datos en el helper de WhatsApp existente. No contiene precios y solicita revisar/enviar manualmente; la aplicación no registra pedidos.
+
+### Errores encontrados y soluciones
+
+- El navegador automatizado no creó una pestaña externa al probar la apertura de WhatsApp. Se comprobó que el formulario inválido no llama a `window.open`, que el formulario válido sí lo invoca con el enlace empresarial y que queda disponible el enlace de respaldo. No se envió ningún mensaje.
+
+### Validaciones realizadas
+
+- `npm run lint`: correcto.
+- `npm run build`: correcto; Next.js compiló, completó TypeScript y prerenderizó las rutas estáticas.
+- `git diff --check`: correcto.
+- Envío incompleto: muestra errores para nombre, teléfono, modalidad y pago; al elegir entrega sin dirección, muestra el error específico. El carrito permanece intacto.
+- Teléfono: `123abc` se rechaza; `75281903` y `+503 7528-1903` se aceptan.
+- Entrega: muestra dirección y referencia; la dirección es obligatoria y la referencia opcional. Al cambiar a retiro, los campos se ocultan y los valores vuelven a aparecer al regresar a entrega.
+- Retiro y pagos: se probó retiro con efectivo y entrega a domicilio con transferencia; el resumen y cada mensaje reflejan la selección.
+- Resumen/mensaje: se verificaron los productos y cantidades, datos de contacto, dirección/referencia, pago, observaciones y nota de precios pendientes. El enlace apunta a `50375281903`.
+- Precios y carrito: siguen pendientes de confirmación, no aparecen importes/subtotales/totales y el carrito conserva sus tres unidades después de preparar el mensaje.
+- Móvil: con viewport efectivo de 375 px, el formulario y resumen son visibles sin desbordamiento horizontal.
