@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getWhatsAppUrl, BUSINESS_WHATSAPP_DISPLAY } from "@/lib/business";
+import CartView from "@/components/cart/cart-view";
+import { products } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Pedido",
@@ -30,9 +30,6 @@ const orderSteps = [
 ];
 
 export default function OrderPage() {
-  const orderMessage =
-    "Hola, quisiera consultar disponibilidad, precios y opciones para realizar un pedido.";
-
   return (
     <main className="flex-1">
       <section className="mx-auto max-w-[1440px] px-6 pb-12 pt-14 sm:px-10 sm:pb-16 sm:pt-20 md:px-14 lg:px-20">
@@ -134,45 +131,7 @@ export default function OrderPage() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="cart-placeholder-heading"
-        className="bg-beige px-6 py-14 sm:px-10 sm:py-16 md:px-14 lg:px-20"
-      >
-        <div className="mx-auto grid max-w-[1200px] gap-7 md:grid-cols-[1fr_auto] md:items-center md:gap-12">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-coffee">
-              Próximamente
-            </p>
-            <h2
-              className="font-display text-3xl text-chocolate sm:text-4xl"
-              id="cart-placeholder-heading"
-            >
-              Tu carrito tendrá su espacio aquí.
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-coffee">
-              La función de carrito se incorporará en una siguiente fase. Por
-              ahora, consulta productos, disponibilidad y precios por WhatsApp.
-              Esta página no calcula totales ni almacena o confirma pedidos.
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-3 md:items-end">
-            <Link
-              className="inline-flex min-h-12 items-center justify-center bg-chocolate px-6 text-sm font-medium text-ivory transition-colors hover:bg-coffee focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coffee"
-              href="/menu"
-            >
-              Ver el menú
-            </Link>
-            <a
-              className="border-b border-coffee/50 pb-1 text-sm text-chocolate transition-colors hover:border-chocolate"
-              href={getWhatsAppUrl(orderMessage)}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Continuar por WhatsApp · {BUSINESS_WHATSAPP_DISPLAY}
-            </a>
-          </div>
-        </div>
-      </section>
+      <CartView products={products} />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CartIndicator from "@/components/cart/cart-indicator";
 import { getWhatsAppUrl } from "@/lib/business";
 
 const navigation = [
@@ -40,14 +41,17 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <Link
-          className="col-start-2 row-start-1 justify-self-end border border-coffee/50 px-4 py-2.5 text-xs font-medium text-chocolate transition-colors hover:border-chocolate hover:bg-beige focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coffee md:col-start-3"
-          href={getWhatsAppUrl("Hola, quisiera consultar sobre sus productos.")}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Escríbenos
-        </Link>
+        <div className="col-start-2 row-start-1 flex items-center gap-2 justify-self-end md:col-start-3 md:gap-3">
+          <CartIndicator />
+          <Link
+            className="border border-coffee/50 px-4 py-2.5 text-xs font-medium text-chocolate transition-colors hover:border-chocolate hover:bg-beige focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coffee"
+            href={getWhatsAppUrl("Hola, quisiera consultar sobre sus productos.")}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Escríbenos
+          </Link>
+        </div>
       </div>
     </header>
   );

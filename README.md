@@ -35,20 +35,24 @@ El catálogo se expone mediante `GET /api/products`. Acepta los parámetros opci
 - `/`: portada y productos destacados.
 - `/menu`: catálogo.
 - `/nosotros`: esencia, filosofía y presentación de la marca.
-- `/pedido`: guía para coordinar entrega o retiro y métodos de pago; el carrito aún no está habilitado.
+- `/pedido`: carrito local, opciones de entrega y pago, y preparación del mensaje para WhatsApp.
 
 ## Identidad visual
 
 La interfaz usa marfil (`#F8F5F0`), beige (`#E9DED1`), café (`#76513D`) y chocolate (`#382E28`), con Cormorant Garamond para títulos y DM Sans para textos. Las imágenes de producto y la fotografía de portada están reservadas para fotografías propias aprobadas; no se usan imágenes genéricas como sustituto.
 
-## Pedidos y WhatsApp
+## Carrito y pedidos por WhatsApp
 
-Los pedidos se prepararán para que la persona compradora los envíe al WhatsApp del negocio: **+503 7528-1903**. La aplicación no confirmará que un pedido haya sido almacenado o aceptado por un servidor.
+El carrito se comparte entre rutas y se persiste en el navegador mediante `localStorage`; solo guarda identificadores y cantidades, y obtiene los datos visibles del catálogo central. La aplicación no envía pedidos a un servidor ni confirma que hayan sido almacenados o aceptados.
+
+En `/pedido`, la persona compradora puede seleccionar entrega a domicilio o retiro, elegir efectivo o transferencia y completar una dirección o punto de retiro. El enlace prepara un mensaje para que la persona lo revise y envíe al WhatsApp del negocio: **+503 7528-1903**.
+
+Los precios continúan pendientes de confirmación: no se muestran importes, subtotales ni totales. El mensaje solicita confirmar disponibilidad y precio.
 
 El número se documenta como `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.example`; las variables `NEXT_PUBLIC_` son visibles en el navegador y no deben contener secretos.
 
 ## Estado del desarrollo
 
-La implementación se realiza por fases. Ya están disponibles el catálogo y su API, el diseño de portada/menú, y las páginas informativas de nosotros y pedido. La lógica del carrito y su persistencia quedan para una fase posterior.
+La implementación se realiza por fases. Están disponibles el catálogo y su API, las páginas de inicio, menú y nosotros, y el carrito persistente con preparación de pedidos para WhatsApp. No se implementan pagos en línea, inventario, almacenamiento de órdenes ni confirmación automática.
 
 El registro de prompts, iteraciones, decisiones y validaciones está en `VIBE_CODING.md`.

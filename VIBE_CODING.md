@@ -86,3 +86,36 @@
 - Revisión móvil en viewport de 390 px: ambas páginas se muestran sin desbordamiento horizontal; se verificaron los dos espacios de fotografía propia de `/nosotros` y el enlace con el número correcto en `/pedido`.
 - Endpoint de productos: seis productos y todos los precios siguen pendientes.
 - `git diff --check`: correcto.
+
+## Iteración 4: carrito persistente y pedido por WhatsApp
+
+### Prompts y requisitos
+
+- Solicitud: habilitar la acción para agregar productos desde el menú y administrar un carrito compartido entre rutas.
+- El carrito debía permitir aumentar y disminuir cantidades, eliminar productos y vaciar la selección; conservarla tras recargar; y mostrar el conteo en el acceso al pedido.
+- En `/pedido`, incluir el estado vacío, controles de entrega y pago, dirección o punto de retiro, y preparar un mensaje para WhatsApp con productos y cantidades.
+- Restricciones: mantener los precios pendientes; no calcular ni mostrar importes, subtotales o totales; no cambiar el estado de precio de los productos; no implementar pagos, inventario, almacenamiento de órdenes ni confirmación automática.
+
+### Decisiones técnicas
+
+- Guardar únicamente `productId` y `quantity` en `localStorage`, con clave/versionado `dulce-antojo-cart-v1`; resolver nombres e imágenes desde el catálogo existente para no duplicar datos.
+- Compartir el estado con Context API conectado a un store externo y `useSyncExternalStore`. El snapshot del servidor y el inicial del cliente son iguales; la lectura de `localStorage` se realiza tras montar, evitando discrepancias de hidratación.
+- Validar los datos recuperados, combinar entradas repetidas y reportar errores de almacenamiento en la interfaz y consola. El carrito sigue disponible durante la sesión si el navegador no permite persistirlo.
+- Mantener menú y página de pedido como Server Components donde corresponde; los botones, el indicador y la vista interactiva del carrito son Client Components.
+- Generar el enlace con el helper de WhatsApp existente y bloquearlo hasta completar modalidad, método de pago y ubicación. El mensaje solicita confirmar disponibilidad y precio, sin incluir importes.
+
+### Errores encontrados y soluciones
+
+- La primera versión de la integración no cumplía la regla de lint para actualizaciones de estado dentro de efectos y tenía tipos insuficientes para datos recuperados. Se sustituyó por un store validado, `useSyncExternalStore` y tipos explícitos; lint y build quedaron limpios.
+- Durante la validación automatizada, dos selectores de prueba coincidían con varios botones/enlaces; se acotaron al producto o a la navegación principal. No requirió cambios de producto.
+
+### Validaciones realizadas
+
+- `npm run lint`: correcto.
+- `npm run build`: correcto.
+- `git diff --check`: correcto.
+- Prueba en navegador: agregar el mismo producto dos veces incrementa su cantidad; el indicador refleja las unidades; incrementar, disminuir y eliminar funcionan; vaciar deja el carrito vacío.
+- Persistencia: cantidad e ítems se mantienen tras recargar; el carrito vacío también permanece tras recargar.
+- WhatsApp: el enlace usa el número `50375281903` y su mensaje contiene productos/cantidades, entrega a domicilio, transferencia, dirección y solicitud de confirmar precio/disponibilidad; no incluye importes.
+- Precios: los productos mantienen `pending_confirmation`; la interfaz muestra “Precio por confirmar” y no presenta totales monetarios.
+- Revisión móvil con viewport efectivo de 375 px en menú y pedido: sin desbordamiento horizontal y con la acción para agregar visible.

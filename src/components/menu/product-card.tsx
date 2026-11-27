@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AddToCartButton from "@/components/cart/add-to-cart-button";
 import { getWhatsAppUrl } from "@/lib/business";
 import type { Product, ProductCategory } from "@/types/product";
 
@@ -61,14 +62,20 @@ export default function ProductCard({ product }: { product: Product }) {
         <p className="mt-2 min-h-12 max-w-sm text-sm leading-6 text-coffee/90">
           {product.description}
         </p>
-        <a
-          className="mt-3 inline-flex border-b border-coffee/40 pb-1 text-xs font-medium text-chocolate transition-colors hover:border-chocolate"
-          href={getWhatsAppUrl(message)}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Consultar producto
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <AddToCartButton
+            productId={product.id}
+            productName={product.name}
+          />
+          <a
+            className="border-b border-coffee/40 pb-1 text-xs font-medium text-chocolate transition-colors hover:border-chocolate"
+            href={getWhatsAppUrl(message)}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Consultar producto
+          </a>
+        </div>
       </div>
     </article>
   );
