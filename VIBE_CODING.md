@@ -205,3 +205,28 @@
 - `git diff --check`: correcto.
 - API: los cuatro productos de postres y bebidas están confirmados con 499 o 299 centavos; los dos pasteles siguen pendientes.
 - Menú: los dos postres muestran `$4.99` y las dos bebidas muestran `$2.99`; los pasteles muestran “Precio por confirmar”.
+
+## Iteración 8: auditoría final antes de publicación
+
+### Alcance revisado
+
+- Inicio, Menú, Nosotros y Pedido responden correctamente en escritorio y móvil.
+- Las imágenes asignadas al catálogo cargaron mediante `next/image`.
+- Los postres muestran USD 4.99, las bebidas USD 2.99 y los pasteles permanecen pendientes.
+- Se probaron agregar, incrementar, disminuir, eliminar, vaciar y recargar el carrito.
+- Se probó la validación incompleta y el mensaje completo preparado para WhatsApp.
+- No se agregó almacenamiento de pedidos, pagos en línea ni cambios comerciales.
+
+### Correcciones técnicas
+
+- Marcar el atributo `data-scroll-behavior="smooth"` en el elemento raíz para satisfacer la detección de Next.js.
+- Cargar de forma temprana la primera imagen de cada cuadrícula para evitar que sea tratada como lazy cuando es contenido principal.
+
+### Validaciones realizadas
+
+- Las cuatro rutas respondieron `200`.
+- No hubo desbordamiento horizontal en las cuatro rutas con viewport de 375 px.
+- La API devolvió los precios confirmados y los pasteles pendientes.
+- El carrito persistió sus artículos y cantidades al recargar.
+- El formulario mostró los errores requeridos ante datos incompletos.
+- El mensaje válido incluyó cantidades, precios unitarios confirmados, entrega, pago y observaciones.

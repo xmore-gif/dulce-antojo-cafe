@@ -10,7 +10,13 @@ const categoryLabels: Record<ProductCategory, string> = {
   bebidas: "Bebidas",
 };
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  eager = false,
+}: {
+  product: Product;
+  eager?: boolean;
+}) {
   const message = `Hola, quisiera consultar disponibilidad de: ${product.name}.`;
 
   return (
@@ -22,6 +28,7 @@ export default function ProductCard({ product }: { product: Product }) {
               alt={`Ilustración provisional de ${product.name}`}
               className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               fill
+              loading={eager ? "eager" : "lazy"}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               src={product.image}
             />

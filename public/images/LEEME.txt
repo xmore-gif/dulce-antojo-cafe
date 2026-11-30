@@ -10,6 +10,8 @@ Archivos:
 - torrejas-provisional.jpg
 - quesadilla-provisional.jpg
 - bebidas-provisional.jpg
+- pastel-casa-provisional.jpg
+- cafe-provisional.jpg
 
 Destino sugerido dentro del proyecto:
 public/images/products/

@@ -42,7 +42,7 @@ export const products: Product[] = [
     name: "Pastel de chocolate",
     description: "Pastel de chocolate para celebraciones y antojos.",
     category: "pasteles",
-    image: null,
+    image: "/images/pastel-de-chocolate.png",
     price: {
       amount: null,
       currency: "USD",
@@ -54,7 +54,7 @@ export const products: Product[] = [
     name: "Café de la casa",
     description: "Una taza de café para acompañar tu postre favorito.",
     category: "bebidas",
-    image: null,
+    image: "/images/cafe-de-la-casa.png",
     price: {
       amount: 299,
       currency: "USD",
