@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import ProductGrid from "@/components/menu/product-grid";
 import { products } from "@/data/products";
 
@@ -27,14 +28,15 @@ export default function Home() {
           </Link>
         </div>
 
-        <div
-          aria-label="Espacio reservado para una fotografía de producto de Dulce Antojo"
-          className="relative flex aspect-[1.12] min-h-64 items-end bg-beige p-5 sm:p-8 md:aspect-[1.08] lg:min-h-[530px]"
-          role="img"
-        >
-          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-coffee/80">
-            Fotografía de marca pendiente
-          </span>
+        <div className="relative aspect-[1.12] min-h-64 overflow-hidden bg-beige md:aspect-[1.08] lg:min-h-[530px]">
+          <Image
+            alt="Selección gourmet de Dulce Antojo con café y postres"
+            className="object-cover object-[52%_50%]"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, (max-width: 1440px) 58vw, 720px"
+            src="/images/hero-dulce-antojo.jpg"
+          />
         </div>
       </section>
 
