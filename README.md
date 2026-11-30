@@ -26,7 +26,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ## Catálogo y precios
 
-El catálogo inicial se define en `src/data/products.ts`. Los precios están pendientes de confirmación y no deben tratarse como importes definitivos. No se deben calcular ni enviar totales por WhatsApp mientras falte confirmar algún precio.
+El catálogo inicial se define en `src/data/products.ts`. Los postres están confirmados en USD 4.99 y las bebidas en USD 2.99; los pasteles continúan pendientes de confirmación. No se deben calcular ni enviar totales por WhatsApp mientras falte confirmar algún precio.
 
 El catálogo se expone mediante `GET /api/products`. Acepta los parámetros opcionales `category` y `search`.
 
@@ -41,6 +41,10 @@ El catálogo se expone mediante `GET /api/products`. Acepta los parámetros opci
 
 La interfaz usa marfil (`#F8F5F0`), beige (`#E9DED1`), café (`#76513D`) y chocolate (`#382E28`), con Cormorant Garamond para títulos y DM Sans para textos. Las imágenes de producto y la fotografía de portada están reservadas para fotografías propias aprobadas; no se usan imágenes genéricas como sustituto.
 
+## Imágenes provisionales
+
+Las imágenes actuales de `public/images/` fueron generadas con IA y son provisionales. Solo se asignaron a productos del catálogo que representan de manera adecuada: brownie clásico, cheesecake de fresa, pastel tres leches y chocolate caliente. Las demás imágenes no se inventaron como productos ni se asignaron a artículos que no representan con claridad. Deben reemplazarse por fotografías reales propias antes de considerar el catálogo listo para publicación.
+
 ## Carrito y formulario de pedidos por WhatsApp
 
 El carrito se comparte entre rutas y se persiste en el navegador mediante `localStorage`; solo guarda identificadores y cantidades, y obtiene los datos visibles del catálogo central. La aplicación no envía pedidos a un servidor ni confirma que hayan sido almacenados o aceptados.
@@ -49,7 +53,7 @@ En `/pedido`, el formulario solicita nombre, teléfono, modalidad de entrega o r
 
 Los datos personales del formulario permanecen en el estado de la página y no se guardan en `localStorage`. El envío abre WhatsApp con el mensaje preparado solo después de validar los campos y pulsar el botón; la persona debe revisar y enviar el mensaje. El negocio confirmará los detalles por ese medio.
 
-Los precios continúan pendientes de confirmación: no se muestran importes, subtotales ni totales. El resumen y el mensaje indican que el precio final se confirmará por WhatsApp.
+Los precios confirmados son `USD 4.99` para todos los postres y `USD 2.99` para todas las bebidas. Los pasteles continúan pendientes de confirmación. Las tarjetas, el carrito, el resumen y el mensaje de WhatsApp muestran el precio unitario confirmado cuando corresponde y mantienen la indicación de confirmación para los pasteles. No se muestran subtotales ni totales mientras exista cualquier precio pendiente.
 
 El número se documenta como `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.example`; las variables `NEXT_PUBLIC_` son visibles en el navegador y no deben contener secretos.
 

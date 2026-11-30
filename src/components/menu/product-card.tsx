@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AddToCartButton from "@/components/cart/add-to-cart-button";
 import { getWhatsAppUrl } from "@/lib/business";
+import { formatProductPrice } from "@/lib/pricing";
 import type { Product, ProductCategory } from "@/types/product";
 
 const categoryLabels: Record<ProductCategory, string> = {
@@ -9,17 +10,6 @@ const categoryLabels: Record<ProductCategory, string> = {
   bebidas: "Bebidas",
 };
 
-function getPriceLabel(product: Product): string {
-  if (product.price.status === "pending_confirmation") {
-    return "Precio por confirmar";
-  }
-
-  return new Intl.NumberFormat("es-SV", {
-    style: "currency",
-    currency: product.price.currency,
-  }).format(product.price.amount / 100);
-}
-
 export default function ProductCard({ product }: { product: Product }) {
   const message = `Hola, quisiera consultar disponibilidad de: ${product.name}.`;
 
@@ -27,13 +17,18 @@ export default function ProductCard({ product }: { product: Product }) {
     <article className="group">
       <div className="relative aspect-[4/5] overflow-hidden bg-beige">
         {product.image ? (
-          <Image
-            alt={product.name}
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            src={product.image}
-          />
+          <>
+            <Image
+              alt={`Ilustración provisional de ${product.name}`}
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              src={product.image}
+            />
+            <span className="absolute bottom-3 left-3 rounded-full bg-ivory/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-chocolate backdrop-blur-sm">
+              Imagen provisional
+            </span>
+          </>
         ) : (
           <div
             aria-label={`Fotografía pendiente para ${product.name}`}
@@ -56,7 +51,7 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.name}
           </h3>
           <span className="shrink-0 pt-1 text-xs text-coffee">
-            {getPriceLabel(product)}
+            {formatProductPrice(product)}
           </span>
         </div>
         <p className="mt-2 min-h-12 max-w-sm text-sm leading-6 text-coffee/90">

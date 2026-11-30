@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import OrderForm from "@/components/cart/order-form";
+import { formatProductPrice } from "@/lib/pricing";
 import type { Product } from "@/types/product";
 
 export default function CartView({ products }: { products: Product[] }) {
@@ -56,8 +57,8 @@ export default function CartView({ products }: { products: Product[] }) {
         </div>
 
         <p className="mt-4 text-sm leading-6 text-coffee">
-          El precio de cada producto está pendiente de confirmación y se
-          coordinará por WhatsApp. Aquí no se muestran subtotales ni totales.
+          Los postres y bebidas muestran precios confirmados. Los pasteles
+          pendientes se confirman por WhatsApp.
         </p>
 
         {storageStatus === "loading" ? (
@@ -121,7 +122,7 @@ export default function CartView({ products }: { products: Product[] }) {
                     </h3>
                     {item.product && (
                       <p className="mt-1 text-xs text-coffee">
-                        Precio por confirmar
+                        {formatProductPrice(item.product)}
                       </p>
                     )}
                   </div>

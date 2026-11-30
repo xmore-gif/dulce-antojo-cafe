@@ -155,3 +155,53 @@
 - Resumen/mensaje: se verificaron los productos y cantidades, datos de contacto, dirección/referencia, pago, observaciones y nota de precios pendientes. El enlace apunta a `50375281903`.
 - Precios y carrito: siguen pendientes de confirmación, no aparecen importes/subtotales/totales y el carrito conserva sus tres unidades después de preparar el mensaje.
 - Móvil: con viewport efectivo de 375 px, el formulario y resumen son visibles sin desbordamiento horizontal.
+
+## Iteración 6: integración provisional de imágenes
+
+### Prompts y requisitos
+
+- Solicitud: integrar las seis imágenes JPG provisionales colocadas en `public/images/` sin inventar productos ni modificar nombres, categorías, descripciones o precios del catálogo.
+- Asignar una imagen solo cuando represente adecuadamente el producto existente; conservar placeholders donde no exista correspondencia exacta.
+- Usar `next/image`, mantener la dirección visual editorial responsive y dejar visible que las imágenes son provisionales.
+- Documentar que las imágenes generadas con IA deben reemplazarse por fotografías reales.
+- No modificar el carrito ni el formulario de pedido.
+
+### Decisiones técnicas
+
+- Conservar `pending_confirmation` sin importar ni calcular importes.
+- Asignar las ilustraciones provisionales a Brownie clásico, Cheesecake de fresa, Pastel tres leches y Chocolate caliente.
+- Mantener como placeholders sin asignar Pastel de chocolate y Café de la casa.
+- Dejar sin asignar al catálogo las imágenes provisionales de torrejas y quesadilla, porque no corresponden a productos existentes.
+- Mantener las tarjetas con `next/image`, `fill`, tamaños responsive y una etiqueta visible de “Imagen provisional”.
+
+### Validaciones realizadas
+
+- `npm run lint`: correcto.
+- `npm run build`: correcto; Next.js compiló, completó TypeScript y prerenderizó `/menu`.
+- `git diff --check`: correcto.
+- Prueba de `/menu` en navegador: las cuatro imágenes asignadas se muestran con la etiqueta “Imagen provisional”; los dos productos sin correspondencia exacta muestran el placeholder aprobado.
+- Revisión móvil con viewport efectivo de 375 px: una sola columna, sin desbordamiento horizontal y con acciones visibles.
+
+## Iteración 7: actualización de precios confirmados
+
+### Precios actualizados
+
+- Postres: Brownie clásico y Cheesecake de fresa pasan a USD 4.99.
+- Bebidas: Café de la casa y Chocolate caliente pasan a USD 2.99.
+- Pasteles: Pastel tres leches y Pastel de chocolate continúan con precio pendiente de confirmación.
+
+### Decisiones técnicas
+
+- Actualizar los precios y estados únicamente en `src/data/products.ts`, expresados en centavos de USD.
+- Mantener el discriminado de precios confirmados y pendientes del tipo `Product`.
+- Compartir el formato visual unitario mediante `src/lib/pricing.ts`.
+- Mostrar precios unitarios confirmados en tarjetas, carrito y resumen; conservar la indicación pendiente para pasteles.
+- Incluir el precio unitario confirmado o la indicación pendiente en el mensaje preparado para WhatsApp.
+
+### Validaciones realizadas
+
+- `npm run lint`: correcto.
+- `npm run build`: correcto.
+- `git diff --check`: correcto.
+- API: los cuatro productos de postres y bebidas están confirmados con 499 o 299 centavos; los dos pasteles siguen pendientes.
+- Menú: los dos postres muestran `$4.99` y las dos bebidas muestran `$2.99`; los pasteles muestran “Precio por confirmar”.

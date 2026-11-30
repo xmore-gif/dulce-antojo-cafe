@@ -41,7 +41,8 @@ export default function OrderPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-coffee sm:text-lg">
           Explora el menú y coordina cada detalle directamente con Dulce
-          Antojo. La disponibilidad y los precios se confirman por WhatsApp.
+          Antojo. Los precios confirmados se muestran en el catálogo y los
+          pasteles pendientes se confirman por WhatsApp.
         </p>
       </section>
 

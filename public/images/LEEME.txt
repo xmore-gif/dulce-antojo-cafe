@@ -1,0 +1,15 @@
+Dulce Antojo Café & Desserts — imágenes provisionales generadas con IA
+
+Estas imágenes son ilustrativas y NO representan fotografías reales ni garantizan la presentación exacta de los productos.
+Úsalas temporalmente en el catálogo y reemplázalas por fotografías propias cuando estén disponibles.
+
+Archivos:
+- brownie-provisional.jpg
+- cheesecake-provisional.jpg
+- tres-leches-provisional.jpg
+- torrejas-provisional.jpg
+- quesadilla-provisional.jpg
+- bebidas-provisional.jpg
+
+Destino sugerido dentro del proyecto:
+public/images/products/

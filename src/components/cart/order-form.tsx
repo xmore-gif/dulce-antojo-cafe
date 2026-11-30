@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { getWhatsAppUrl } from "@/lib/business";
+import { formatProductPrice } from "@/lib/pricing";
 import type { Product } from "@/types/product";
 
 type FulfillmentMethod = "delivery" | "pickup" | "";
@@ -75,9 +76,10 @@ function createOrderMessage(items: OrderLine[], values: OrderValues): string {
   const fulfillmentLabel = isDelivery ? "Entrega a domicilio" : "Retiro";
   const paymentLabel =
     values.payment === "cash" ? "Efectivo" : "Transferencia bancaria";
-  const productLines = items.map(
-    ({ product, quantity }) => `${product?.name ?? "Producto no disponible"} — ${quantity}`,
-  );
+  const productLines = items.map(({ product, quantity }) => {
+    const price = product ? formatProductPrice(product) : "Precio no disponible";
+    return `${product?.name ?? "Producto no disponible"} — ${quantity} — ${price}`;
+  });
 
   return [
     "PEDIDO — DULCE ANTOJO CAFÉ & DESSERTS",
@@ -103,7 +105,7 @@ function createOrderMessage(items: OrderLine[], values: OrderValues): string {
     values.notes.trim() || "Ninguna",
     "",
     "NOTA:",
-    "Precios pendientes de confirmación.",
+    "Los precios pendientes se confirmarán por WhatsApp.",
   ].join("\n");
 }
 
@@ -395,6 +397,11 @@ export default function OrderForm({ items }: { items: OrderLine[] }) {
               >
                 <span className="text-chocolate">
                   {item.product?.name ?? "Producto no disponible"}
+                  {item.product && (
+                    <span className="mt-1 block text-xs text-coffee">
+                      {formatProductPrice(item.product)}
+                    </span>
+                  )}
                 </span>
                 <span className="shrink-0 text-coffee">× {item.quantity}</span>
               </li>
@@ -475,7 +482,7 @@ export default function OrderForm({ items }: { items: OrderLine[] }) {
           </dl>
 
           <p className="mt-6 border-t border-coffee/20 pt-4 text-sm leading-6 text-coffee">
-            El precio final será confirmado por WhatsApp.
+            Los pasteles pendientes se confirman por WhatsApp.
           </p>
         </aside>
       </div>

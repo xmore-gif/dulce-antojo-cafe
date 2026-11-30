@@ -6,11 +6,11 @@ export const products: Product[] = [
     name: "Brownie clásico",
     description: "Brownie de chocolate para disfrutar en cualquier momento.",
     category: "postres",
-    image: null,
+    image: "/images/brownie-provisional.jpg",
     price: {
-      amount: null,
+      amount: 499,
       currency: "USD",
-      status: "pending_confirmation",
+      status: "confirmed",
     },
   },
   {
@@ -18,11 +18,11 @@ export const products: Product[] = [
     name: "Cheesecake de fresa",
     description: "Cheesecake cremoso con un toque de fresa.",
     category: "postres",
-    image: null,
+    image: "/images/cheesecake-provisional.jpg",
     price: {
-      amount: null,
+      amount: 499,
       currency: "USD",
-      status: "pending_confirmation",
+      status: "confirmed",
     },
   },
   {
@@ -30,7 +30,7 @@ export const products: Product[] = [
     name: "Pastel tres leches",
     description: "Pastel suave y húmedo, ideal para compartir.",
     category: "pasteles",
-    image: null,
+    image: "/images/tres-leches-provisional.jpg",
     price: {
       amount: null,
       currency: "USD",
@@ -56,9 +56,9 @@ export const products: Product[] = [
     category: "bebidas",
     image: null,
     price: {
-      amount: null,
+      amount: 299,
       currency: "USD",
-      status: "pending_confirmation",
+      status: "confirmed",
     },
   },
   {
@@ -66,11 +66,11 @@ export const products: Product[] = [
     name: "Chocolate caliente",
     description: "Bebida de chocolate para disfrutar caliente.",
     category: "bebidas",
-    image: null,
+    image: "/images/bebidas-provisional.jpg",
     price: {
-      amount: null,
+      amount: 299,
       currency: "USD",
-      status: "pending_confirmation",
+      status: "confirmed",
     },
   },
 ];
