@@ -230,3 +230,28 @@
 - El carrito persistió sus artículos y cantidades al recargar.
 - El formulario mostró los errores requeridos ante datos incompletos.
 - El mensaje válido incluyó cantidades, precios unitarios confirmados, entrega, pago y observaciones.
+
+## Fase 9: preparación académica y despliegue
+
+### Evidencia del repositorio y despliegue
+
+- El repositorio público está disponible en `https://github.com/xmore-gif/dulce-antojo-cafe`.
+- GitHub indica el historial de ocho commits en la rama `main`, con mensajes específicos para catálogo, páginas, carrito, formulario, precios e imágenes.
+- El proyecto está publicado en `https://dulce-antojo-cafe.vercel.app`; la dirección también figura como página principal del repositorio en GitHub.
+- Los cambios funcionales documentados se han integrado mediante commits y sincronizados desde GitHub hacia Vercel, según el flujo habitual de la plataforma.
+- El despliegue produce una página accesible con la fotografía principal, el catálogo y las rutas principales.
+
+### Auditoría académica
+
+- Se verificó que no existen archivos reales `.env` entre los archivos rastreados; solo `.env.example` está versionado.
+- `.gitignore` excluye `.env*`, permitiendo explícitamente `.env.example`.
+- La única variable usada por el código es `NEXT_PUBLIC_WHATSAPP_NUMBER`; tiene fallback público en `src/lib/business.ts` y no contiene credenciales ni claves privadas.
+- El README se amplió para describir objetivo, tecnologías reales, requisitos, instalación, variables, estructura, enlaces público y de producción, validación y flujo de pedido.
+- Se añadió una fase cronológica de desarrollo basada en los archivos, commits y resultados registrados; no se presentaron decisiones o fechas que no tengan evidencia en el repositorio.
+
+### Validaciones de preparación
+
+- Las rutas principales `/`, `/menu`, `/nosotros` y `/pedido` se han compilado como rutas de Next.js.
+- El catálogo contiene seis productos y mantiene los precios confirmados y pendientes según la fuente central.
+- Las imágenes de catálogo y el HERO se verificaron mediante `next/image` en escritorio y móvil.
+- La preparación final académica no modifica funcionalidades, productos, categorías, descripciones, precios ni flujo de pedidos.

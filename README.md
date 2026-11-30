@@ -1,17 +1,75 @@
 # Dulce Antojo Café & Desserts
 
-Tienda digital para consultar postres, pasteles y bebidas de Dulce Antojo Café & Desserts en El Salvador.
+Dulce Antojo es una tienda digital responsive para consultar postres, pasteles y bebidas en El Salvador.
 
-## Requisitos
+## Objetivo
 
-- Node.js compatible con Next.js 16
+Presentar el catálogo, permitir elegir productos, conservar una selección mediante un carrito local y preparar un pedido mediante WhatsApp sin implementar pagos en línea, inventario o almacenamiento de órdenes en una base de datos.
+
+## Funcionalidades implementadas
+
+- Catálogo centralizado por productos y categorías.
+- API interna `GET /api/products` con filtros opcionales.
+- Páginas de inicio, menú, nosotros y pedido.
+- Carrito persistente en `localStorage`.
+- Incremento, disminución, eliminación y vaciado de productos.
+- Formulario validado de datos de entrega o retiro y método de pago.
+- Resumen del pedido y enlace de WhatsApp.
+- Precios unitarios confirmados para postres y bebidas.
+- Etiquetas pendientes para los pasteles sin precio confirmado.
+
+## Tecnologías
+
+- Next.js `16.4.6`
+- React `19.3.0`
+- React DOM `19.3.0`
+- TypeScript `5.x`
+- Tailwind CSS `4.3.3`
+- ESLint `9.x`
+- Next.js Font para Cormorant Garamond y DM Sans
+
+## Requisitos previos
+
+- Node.js `20.9` o superior
 - npm
+- Git
+
+## Clonar el repositorio
+
+```powershell
+git clone https://github.com/xmore-gif/dulce-antojo-cafe.git
+cd dulce-antojo-cafe
+```
+
+Repositorio: [github.com/xmore-gif/dulce-antojo-cafe](https://github.com/xmore-gif/dulce-antojo-cafe)
+
+Producción: [dulce-antojo-cafe.vercel.app](https://dulce-antojo-cafe.vercel.app)
+
+## Instalación
+
+```powershell
+npm install
+```
+
+## Configuración de variables de entorno
+
+El proyecto utiliza una sola variable opcional:
+
+```dotenv
+NEXT_PUBLIC_WHATSAPP_NUMBER=50300000000
+```
+
+La variable debe contener de 8 a 15 dígitos, sin `+` ni espacios. Es pública y se usa para construir enlaces `wa.me`; no almacene secretos. El proyecto incluye el número público actual como fallback en `src/lib/business.ts`, por lo que no es obligatorio crear `.env.local` para ejecutar localmente.
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Si se crea `.env.local`, cambie el valor placeholder por el número público autorizado del negocio.
 
 ## Desarrollo local
 
 ```powershell
-npm install
-Copy-Item .env.example .env.local
 npm run dev
 ```
 
@@ -30,6 +88,16 @@ El catálogo inicial se define en `src/data/products.ts`. Los postres están con
 
 El catálogo se expone mediante `GET /api/products`. Acepta los parámetros opcionales `category` y `search`.
 
+## Compilación de producción
+
+```powershell
+npm run lint
+npm run build
+npm run start
+```
+
+La aplicación se compiló y verificó con Next.js 16.
+
 ## Rutas
 
 - `/`: portada y productos destacados.
@@ -39,11 +107,27 @@ El catálogo se expone mediante `GET /api/products`. Acepta los parámetros opci
 
 ## Identidad visual
 
-La interfaz usa marfil (`#F8F5F0`), beige (`#E9DED1`), café (`#76513D`) y chocolate (`#382E28`), con Cormorant Garamond para títulos y DM Sans para textos. Las imágenes de producto y la fotografía de portada están reservadas para fotografías propias aprobadas; no se usan imágenes genéricas como sustituto.
+La interfaz usa marfil (`#F8F5F0`), beige (`#E9DED1`), café (`#76513D`) y chocolate (`#382E28`), con Cormorant Garamond para títulos y DM Sans para textos. La fotografía principal y las imágenes del catálogo deben conservar una presentación editorial cálida y gourmet.
 
 ## Imágenes provisionales
 
-Las imágenes actuales de `public/images/` fueron generadas con IA y son provisionales. Solo se asignaron a productos del catálogo que representan de manera adecuada: brownie clásico, cheesecake de fresa, pastel tres leches y chocolate caliente. Las demás imágenes no se inventaron como productos ni se asignaron a artículos que no representan con claridad. Deben reemplazarse por fotografías reales propias antes de considerar el catálogo listo para publicación.
+Las imágenes actuales de `public/images/` incluyen recursos provisionales generados con IA y fotografía de portada. Deben reemplazarse por fotografías reales propias antes de considerar el catálogo listo para publicación. La sustitución no cambia nombres, categorías, descripciones ni precios.
+
+## Estructura principal
+
+```text
+src/
+  app/                   Páginas App Router y API
+  components/
+    cart/                Carrito, formulario y resumen
+    layout/              Encabezado y pie
+    menu/                Tarjetas y cuadrícula del catálogo
+  data/                  Fuente central de productos
+  lib/                   Carrito, WhatsApp y formato de precios
+  types/                 Tipos de productos y carrito
+public/
+  images/                Fotografías e imágenes provisionales
+```
 
 ## Carrito y formulario de pedidos por WhatsApp
 
